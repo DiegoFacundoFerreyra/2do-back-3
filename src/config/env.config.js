@@ -1,0 +1,19 @@
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const REQUIRED_ENV_VARS = ["PORT", "MONGODB_URI", "NODE_ENV"];
+
+for (const varName of REQUIRED_ENV_VARS) {
+  if (!process.env[varName]) {
+    throw new Error(`Missing required environment variable: ${varName}`);
+  }
+}
+
+const config = {
+  PORT: process.env.PORT,
+  MONGODB_URI: process.env.MONGODB_URI,
+  NODE_ENV: process.env.NODE_ENV,
+};
+
+export default config;

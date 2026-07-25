@@ -1,0 +1,62 @@
+import orderRepository from "../repositories/order.repository.js";
+import productRepository from "../repositories/product.repository.js";
+import { ORDER_STATUS } from "../constants/index.js";
+
+class OrderService {
+  async getAllOrders() {
+    return orderRepository.findAll();
+  }
+
+  async getOrderById(id) {
+    const order = await orderRepository.findById(id);
+    if (!order) throw new Error("Order not found");
+    return order;
+  }
+
+  async getOrdersByUser(userId) {
+    return orderRepository.findByUser(userId);
+  }
+
+  async createOrder(userId, products, deliveryAddress) {
+    let total = 0;
+    const orderProducts = [];
+
+    for (const item of products) {
+      const product = await productRepository.findById(item.productId);
+      if (!product) throw new Error(`Product ${item.productId} not found`);
+      if (product.stock < item.quantity) {
+        throw new Error(`Insufficient stock for product: ${product.name}`);
+      }
+
+      const price = product.price * item.quantity;
+      total += price;
+      orderProducts.push({
+        product: product._id,
+        quantity: item.quantity,
+        price,
+      });
+
+      await productRepository.decreaseStock(product._id, item.quantity);
+    }
+
+    const orderData = {
+      user: userId,
+      products: orderProducts,
+      total,
+      deliveryAddress,
+      status: ORDER_STATUS.PENDING,
+    };
+
+    return orderRepository.create(orderData);
+  }
+
+  async updateOrderStatus(id, status) {
+    return orderRepository.update(id, { status });
+  }
+
+  async deleteOrder(id) {
+    return orderRepository.delete(id);
+  }
+}
+
+export default new OrderService();
