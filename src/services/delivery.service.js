@@ -1,6 +1,11 @@
 import deliveryRepository from "../repositories/delivery.repository.js";
 import riderRepository from "../repositories/rider.repository.js";
 import { DELIVERY_STATUS } from "../constants/index.js";
+import {
+  DeliveryNotFoundError,
+  RiderNotFoundError,
+  RiderNotAvailableError,
+} from "../errors/domainErrors.js";
 
 class DeliveryService {
   async getAllDeliveries() {
@@ -9,7 +14,8 @@ class DeliveryService {
 
   async getDeliveryById(id) {
     const delivery = await deliveryRepository.findById(id);
-    if (!delivery) throw new Error("Delivery not found");
+    // 👇 CAMBIO
+    if (!delivery) throw new DeliveryNotFoundError(id);
     return delivery;
   }
 
@@ -19,8 +25,8 @@ class DeliveryService {
 
   async createDelivery(orderId, riderId) {
     const rider = await riderRepository.findById(riderId);
-    if (!rider) throw new Error("Rider not found");
-    if (!rider.available) throw new Error("Rider is not available");
+    if (!rider) throw new RiderNotFoundError(riderId);
+    if (!rider.available) throw new RiderNotAvailableError(riderId);
 
     const estimatedTime = new Date(Date.now() + 30 * 60 * 1000);
 

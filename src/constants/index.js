@@ -1,3 +1,6 @@
+//Aquí guardamos las palabras prohibidas de escribir a mano. Evita errores de tipeo.
+
+// Congelamos los objetos para que NADIE pueda cambiarlos por accidente.
 export const USER_ROLES = Object.freeze({
   ADMIN: "ADMIN",
   USER: "USER",

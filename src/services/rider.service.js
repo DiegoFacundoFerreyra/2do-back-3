@@ -1,4 +1,5 @@
 import riderRepository from "../repositories/rider.repository.js";
+import { RiderNotFoundError } from "../errors/domainErrors.js";
 
 class RiderService {
   async getAllRiders() {
@@ -11,7 +12,7 @@ class RiderService {
 
   async getRiderById(id) {
     const rider = await riderRepository.findById(id);
-    if (!rider) throw new Error("Rider not found");
+    if (!rider) throw new RiderNotFoundError(id);
     return rider;
   }
 

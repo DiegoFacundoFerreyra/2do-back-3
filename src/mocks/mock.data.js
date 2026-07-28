@@ -1,5 +1,7 @@
-import { faker } from "@faker-js/faker";
+//Esto es para el Módulo 2. Generamos datos falsos para probar sin tener clientes reales.
+import { faker } from "@faker-js/faker"; //Traemos Faker, la librería que inventa nombres, emails, etc.
 import {
+  // Traemos las constantes para no inventar roles raros.
   USER_ROLES,
   PRODUCT_STATUS,
   ORDER_STATUS,
@@ -7,11 +9,12 @@ import {
   DELIVERY_STATUS,
 } from "../constants/index.js";
 
+// Funciónes que crea UN usuario, producto o repartidor falso.
 export const generateMockUser = (role = USER_ROLES.USER) => ({
-  name: faker.person.fullName(),
-  email: faker.internet.email(),
-  password: faker.internet.password({ length: 10 }),
-  role,
+  name: faker.person.fullName(), // Inventa un nombre
+  email: faker.internet.email(), // Inventa un email
+  password: faker.internet.password({ length: 10 }), // Inventa una contraseña
+  role, // Usa el rol que le pasamos, o USER si no le pasamos nada
   address: faker.location.streetAddress(),
   phone: faker.phone.number(),
 });
@@ -57,7 +60,7 @@ export const generateMockDelivery = (orderId, riderId) => ({
   estimatedTime: faker.date.future(),
 });
 
-// Generadores de listas
+// Generadores de listas de usuaruios, productos y repartidores falsos.
 export const generateMockUsers = (count = 10) => {
   const users = [];
   for (let i = 0; i < count; i++) {
@@ -69,7 +72,7 @@ export const generateMockUsers = (count = 10) => {
     ]);
     users.push(generateMockUser(role));
   }
-  return users;
+  return users; // Devolvemos el array lleno de usuarios falsos.
 };
 
 export const generateMockProducts = (count = 20) => {

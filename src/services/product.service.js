@@ -1,5 +1,9 @@
 import productRepository from "../repositories/product.repository.js";
 import { PRODUCT_STATUS } from "../constants/index.js";
+import {
+  ProductNotFoundError,
+  InsufficientStockError,
+} from "../errors/domainErrors.js";
 
 class ProductService {
   async getAllProducts() {
@@ -12,7 +16,8 @@ class ProductService {
 
   async getProductById(id) {
     const product = await productRepository.findById(id);
-    if (!product) throw new Error("Product not found");
+    // 👇 CAMBIO
+    if (!product) throw new ProductNotFoundError(id);
     return product;
   }
 

@@ -1,6 +1,11 @@
 import orderRepository from "../repositories/order.repository.js";
 import productRepository from "../repositories/product.repository.js";
 import { ORDER_STATUS } from "../constants/index.js";
+import {
+  OrderNotFoundError,
+  InsufficientStockError,
+  ProductNotFoundError,
+} from "../errors/domainErrors.js";
 
 class OrderService {
   async getAllOrders() {
@@ -9,7 +14,7 @@ class OrderService {
 
   async getOrderById(id) {
     const order = await orderRepository.findById(id);
-    if (!order) throw new Error("Order not found");
+    if (!order) throw new OrderNotFoundError(id);
     return order;
   }
 
@@ -23,9 +28,14 @@ class OrderService {
 
     for (const item of products) {
       const product = await productRepository.findById(item.productId);
-      if (!product) throw new Error(`Product ${item.productId} not found`);
+      if (!product) throw new ProductNotFoundError(item.productId);
+
       if (product.stock < item.quantity) {
-        throw new Error(`Insufficient stock for product: ${product.name}`);
+        throw new InsufficientStockError(
+          product.name,
+          item.quantity,
+          product.stock,
+        );
       }
 
       const price = product.price * item.quantity;
