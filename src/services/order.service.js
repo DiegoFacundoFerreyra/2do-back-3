@@ -6,6 +6,7 @@ import {
   InsufficientStockError,
   ProductNotFoundError,
 } from "../errors/domainErrors.js";
+import logger from "../config/logger.js";
 
 class OrderService {
   async getAllOrders() {
@@ -15,6 +16,8 @@ class OrderService {
   async getOrderById(id) {
     const order = await orderRepository.findById(id);
     if (!order) throw new OrderNotFoundError(id);
+    //Registrar pedido no encontrado
+    logger.warning(`Pedido no encontrado con ID: ${id}`);
     return order;
   }
 
@@ -57,7 +60,10 @@ class OrderService {
       status: ORDER_STATUS.PENDING,
     };
 
-    return orderRepository.create(orderData);
+    const order = await orderRepository.create(orderData);
+    //Registrar pedido creado exitosamente
+    logger.info(`Pedido creado exitosamente con ID: ${order._id}`);
+    return order;
   }
 
   async updateOrderStatus(id, status) {

@@ -1,6 +1,6 @@
 # ShipNow Backend
 
-API de ShipNow con arquitectura por capas (Controller → Service → Repository) y módulo de mocking.
+API de ShipNow con arquitectura por capas (Controller → Service → Repository), manejo profesional de errores, módulo de mocking y sistema de logging con Winston.
 
 ## Requisitos
 
@@ -11,5 +11,4 @@ API de ShipNow con arquitectura por capas (Controller → Service → Repository
 
 ```bash
 npm install
-
 ```

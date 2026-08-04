@@ -14,11 +14,14 @@ import {
   MockGenerationError,
   InsufficientDataForMockError,
 } from "../errors/domainErrors.js";
+import logger from "../config/logger.js";
 
-// Función auxiliar para validar cantidad (entre 1 y 100)
+//Función auxiliar para validar cantidad (entre 1 y 100)
 const validateCount = (count, fieldName) => {
   const num = parseInt(count);
   if (isNaN(num) || num < 1 || num > 100) {
+    //Registrar la cantidad inválida
+    logger.warning(`Cantidad inválida de mocks para ${fieldName}: ${count}`);
     throw new InvalidMockQuantityError(fieldName, count);
   }
   return num;
@@ -28,6 +31,8 @@ const validateCount = (count, fieldName) => {
 export const getMockUsers = (req, res, next) => {
   const count = validateCount(req.query.count || 10, "users");
   const users = generateMockUsers(count);
+  //Registrar que se generaron mocks
+  logger.info(`Generados ${count} usuarios mock (sin guardar en DB)`);
   res.status(200).json({ success: true, data: users });
 };
 
@@ -53,6 +58,8 @@ export const seedUsers = async (req, res, next) => {
       const u = await userService.createUser(user);
       created.push(u);
     }
+    //Registrar la carga exitosa
+    logger.info(`Cargados ${created.length} usuarios mock en la base de datos`);
     res.status(201).json({
       success: true,
       message: `${created.length} users created`,
@@ -61,6 +68,8 @@ export const seedUsers = async (req, res, next) => {
   } catch (error) {
     // Si es un error de validación, lo dejamos subir al middleware
     if (error instanceof InvalidMockQuantityError) throw error;
+    //Registrar el error de generación
+    logger.error(`Error al cargar usuarios mock: ${error.message}`);
     // Si es otro error, lo convertimos a MockGenerationError
     throw new MockGenerationError(error.message);
   }
@@ -113,6 +122,8 @@ export const seedOrders = async (req, res, next) => {
     const products = await productService.getAllProducts();
 
     if (users.length === 0 || products.length === 0) {
+      //Registrar datos insuficientes
+      logger.warning("Datos insuficientes para generar pedidos mock");
       throw new InsufficientDataForMockError(
         "Need at least 1 user and 1 product in DB",
       );

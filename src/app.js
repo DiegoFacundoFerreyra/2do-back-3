@@ -5,12 +5,14 @@ import connectDB from "./config/db.js";
 //Traemos la configuración segura (puerto, URI de la base de datos, etc.).
 import config from "./config/env.config.js";
 // 4. Traemos a los "mozos" (las rutas). Cada uno se encarga de su sección.
+import logger from "./config/logger.js";
 import userRoutes from "./routes/user.routes.js";
 import productRoutes from "./routes/product.routes.js";
 import orderRoutes from "./routes/order.routes.js";
 import riderRoutes from "./routes/rider.routes.js";
 import deliveryRoutes from "./routes/delivery.routes.js";
 import mockRoutes from "./routes/mock.routes.js";
+import loggerRoutes from "./routes/logger.routes.js";
 //Traemos al "Gerente de Quejas" (el middleware de errores).
 import { errorHandler } from "./middlewares/errorHandler.js";
 
@@ -26,6 +28,7 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/riders", riderRoutes);
 app.use("/api/deliveries", deliveryRoutes);
 app.use("/api/mocks", mockRoutes);
+app.use("/api/logger", loggerRoutes);
 
 // Una ruta simple. Si alguien entra a la raíz "http://localhost:3000/", le saludamos.
 app.get("/", (req, res) => {
@@ -42,11 +45,11 @@ const start = async () => {
 
     // Si la base de datos conecta exitosamente, prendemos el servidor.
     app.listen(config.PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${config.PORT}`);
+      logger.info(` Server running on http://localhost:${config.PORT}`);
     });
   } catch (error) {
     // Si la base de datos FALLA al arrancar (ej: MongoDB apagado), entramos acá.
-    console.error("Failed to start server:", error.message);
+    logger.fatal("Failed to start server:", error.message);
     // Matamos el proceso. No tiene sentido tener el servidor corriendo sin base de datos.
     process.exit(1);
   }
