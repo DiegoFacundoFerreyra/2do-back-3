@@ -5,6 +5,27 @@ Para vos (y tu profesor): Sirve para ver la evolución del proyecto. En lugar de
 Para el mundo real: En las empresas, cuando se lanza una nueva versión de una app (ej: WhatsApp v2.24), el CHANGELOG es la lista que dice "Nuevas funciones", "Corrección de errores", etc.
 Para el equipo: Si entra un programador nuevo, lee el Changelog y entiende qué se hizo recientemente sin tener que leer todo el código. -->
 
+## PASO 5: Actualizar `CHANGELOG.md`
+
+Agregá esta entrada al inicio de tu `CHANGELOG.md` (después del título):
+
+```markdown
+## [Módulo 5] - 2026-08-10
+
+### Agregado
+
+- Documentación completa de la API con Swagger UI accesible en `/api/docs`.
+- Configuración de Swagger separada de la lógica de rutas (`src/config/swagger.js`).
+- Definición de endpoints organizados por tags: Users, Products, Orders, Riders, Deliveries, Mocks, Logger.
+- Schemas reutilizables para todas las entidades (User, Product, Order, Rider, Delivery, etc.).
+- Respuestas de error documentadas y consistentes con el manejo de errores del Módulo 3.
+- Documentación del endpoint de prueba del logger con aclaración de que es herramienta de validación.
+- Link a la documentación en la respuesta del endpoint raíz (`/`).
+
+### Cambiado
+
+- Actualización del README con sección de Swagger y instrucciones de uso.
+
 # Changelog
 
 Todos los cambios notables en el proyecto ShipNow Backend serán documentados en este archivo.
@@ -65,3 +86,4 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Centralización de constantes del dominio (roles, estados, prioridades) usando `Object.freeze`.
 - Endpoints CRUD completos para Usuarios y Productos.
 - Archivo `.env.example` y configuración de `.gitignore`.
+```

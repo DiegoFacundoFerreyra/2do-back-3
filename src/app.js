@@ -13,6 +13,8 @@ import riderRoutes from "./routes/rider.routes.js";
 import deliveryRoutes from "./routes/delivery.routes.js";
 import mockRoutes from "./routes/mock.routes.js";
 import loggerRoutes from "./routes/logger.routes.js";
+import swaggerSpec from "./config/swagger.js";
+import swaggerUi from "swagger-ui-express";
 //Traemos al "Gerente de Quejas" (el middleware de errores).
 import { errorHandler } from "./middlewares/errorHandler.js";
 
@@ -22,6 +24,7 @@ const app = express();
 // Sin esta línea, si un cliente manda un usuario nuevo, el servidor no entendería el mensaje.
 app.use(express.json());
 // Si el cliente pide algo en "/api/users", lo atendemos con userRoutes.
+app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use("/api/users", userRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
@@ -32,7 +35,11 @@ app.use("/api/logger", loggerRoutes);
 
 // Una ruta simple. Si alguien entra a la raíz "http://localhost:3000/", le saludamos.
 app.get("/", (req, res) => {
-  res.json({ message: "ShipNow API running", env: config.NODE_ENV });
+  res.json({
+    message: "ShipNow API running",
+    env: config.NODE_ENV,
+    docs: "/api/docs",
+  });
 });
 
 //Agregar el middleware de errores AL FINAL (después de todas las rutas)
@@ -46,6 +53,9 @@ const start = async () => {
     // Si la base de datos conecta exitosamente, prendemos el servidor.
     app.listen(config.PORT, () => {
       logger.info(` Server running on http://localhost:${config.PORT}`);
+      logger.info(
+        `Documentación Swagger disponible en http://localhost:${config.PORT}/api/docs`,
+      );
     });
   } catch (error) {
     // Si la base de datos FALLA al arrancar (ej: MongoDB apagado), entramos acá.
