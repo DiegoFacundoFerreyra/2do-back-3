@@ -1,3 +1,21 @@
+## Testing
+
+### Herramientas utilizadas
+
+El proyecto utiliza las siguientes herramientas para testing automatizado:
+
+- **Mocha**: Framework de testing que organiza y ejecuta los tests.
+- **Chai**: Librería de assertions para validar resultados (`expect`, `should`, `assert`).
+- **Supertest**: Librería para hacer peticiones HTTP a la app sin levantar el servidor.
+- **MongoDB Memory Server**: Base de datos en memoria que se crea y destruye automáticamente para cada test.
+
+### Cómo ejecutar los tests
+
+#### Ejecutar todos los tests:
+
+````bash
+npm test
+
 # ShipNow Backend
 
 API de ShipNow con arquitectura por capas (Controller → Service → Repository), manejo profesional de errores, módulo de mocking y sistema de logging con Winston.
@@ -11,7 +29,7 @@ API de ShipNow con arquitectura por capas (Controller → Service → Repository
 
 ```bash
 npm install
-```
+````
 
 ## Sistema de Logging
 

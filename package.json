@@ -5,7 +5,9 @@
   "main": "src/app.js",
   "scripts": {
     "start": "node src/app.js",
-    "dev": "nodemon src/app.js"
+    "dev": "nodemon src/app.js",
+    "test": "NODE_ENV=test mocha tests/**/*.test.js --timeout 10000 --exit",
+    "test:watch": "NODE_ENV=test mocha tests/**/*.test.js --timeout 10000 --exit --watch"
   },
   "keywords": [
     "shipnow",
@@ -27,6 +29,10 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^10.5.0",
-    "nodemon": "^3.1.14"
+    "chai": "^6.2.2",
+    "mocha": "^11.8.0",
+    "mongodb-memory-server": "^11.2.0",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.2.2"
   }
 }

@@ -65,5 +65,5 @@ const start = async () => {
   }
 };
 
-// Ejecutamos la función que acabamos de definir.
-start();
+// Exportar la app para usarla en tests y en server.js
+export default app;
