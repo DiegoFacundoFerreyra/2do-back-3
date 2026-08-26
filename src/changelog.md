@@ -1,36 +1,67 @@
-<!-- ¿Qué es?
-Es el "Diario de Cambios" del proyecto. Es un archivo de texto donde se anota, en orden cronológico, todo lo que se agregó, modificó o arregló en cada versión o etapa del desarrollo.
-¿Para qué sirve?
-Para vos (y tu profesor): Sirve para ver la evolución del proyecto. En lugar de tener que revisar el historial de Git, abres este archivo y ves: "Ah, en el Módulo 1 hice la arquitectura, en el Módulo 2 agregué los mocks...".
-Para el mundo real: En las empresas, cuando se lanza una nueva versión de una app (ej: WhatsApp v2.24), el CHANGELOG es la lista que dice "Nuevas funciones", "Corrección de errores", etc.
-Para el equipo: Si entra un programador nuevo, lee el Changelog y entiende qué se hizo recientemente sin tener que leer todo el código. -->
+# Changelog
 
-## PASO 5: Actualizar `CHANGELOG.md`
+Todos los cambios notables en el proyecto **ShipNow Backend** serán documentados en este archivo.
 
-Agregá esta entrada al inicio de tu `CHANGELOG.md` (después del título):
+El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y el proyecto sigue un versionado semántico por módulos de entrega.
 
-```markdown
+---
+
+## [Módulo 7] - 2026-08-25
+
+### Agregado
+
+- Sistema de carga de archivos con **Multer** configurado centralizadamente (`src/config/multer.js`).
+- Endpoints para subir documentos de usuarios (`POST /api/documents/users/:id`) y comprobantes de entregas (`POST /api/documents/deliveries/:id`).
+- Endpoint para obtener los documentos asociados a un usuario (`GET /api/documents/users/:id`).
+- Validación estricta de tipos de archivo (JPG, PNG, PDF, DOC, DOCX) y tamaño máximo (5MB).
+- Constantes centralizadas para tipos de documentos (`DOCUMENT_TYPES`).
+- Errores personalizados para carga de archivos (`FILE_REQUIRED`, `INVALID_FILE_TYPE`, `FILE_TOO_LARGE`, `INVALID_DOCUMENT_TYPE`).
+- Almacenamiento exclusivo de **metadatos** en MongoDB (no se guarda el archivo binario en la BD).
+- Logging de eventos relevantes de carga (éxito, tipo no permitido, entidad no encontrada).
+- Documentación en Swagger para endpoints `multipart/form-data`.
+- Tests funcionales específicos para carga de documentos y validación de errores de archivos.
+- Carpeta `/uploads` organizada por tipo (`users/`, `orders/`, `deliveries/`) y agregada a `.gitignore`.
+
+### Cambiado
+
+- Modelo `User` actualizado para incluir un array de `documents`.
+- Modelo `Delivery` actualizado para incluir el campo `receipt`.
+
+---
+
+## [Módulo 6] - 2026-08-15
+
+### Agregado
+
+- Suite de tests funcionales automatizados con **Mocha**, **Chai** y **Supertest**.
+- Uso de **MongoDB Memory Server** para garantizar un entorno de testing aislado, limpio y repetible.
+- Tests para endpoints de Users, Products, Orders, Mocks, Documents, Logger, Swagger y Error Handling.
+- Estrategia de limpieza automática de la base de datos (`before`, `afterEach`, `after`) para evitar dependencia del estado previo.
+- Validación de estructura de respuestas (status HTTP + formato de body) tanto en casos de éxito como de error.
+- Scripts de ejecución en `package.json` (`npm test`, `npm run test:watch`).
+
+### Cambiado
+
+- Separación de responsabilidades: `app.js` ahora solo configura Express y exporta la app; `server.js` se encarga exclusivamente de levantar el servidor y conectar la BD.
+- Actualización del `main` en `package.json` a `src/server.js`.
+
+---
+
 ## [Módulo 5] - 2026-08-10
 
 ### Agregado
 
-- Documentación completa de la API con Swagger UI accesible en `/api/docs`.
-- Configuración de Swagger separada de la lógica de rutas (`src/config/swagger.js`).
-- Definición de endpoints organizados por tags: Users, Products, Orders, Riders, Deliveries, Mocks, Logger.
-- Schemas reutilizables para todas las entidades (User, Product, Order, Rider, Delivery, etc.).
-- Respuestas de error documentadas y consistentes con el manejo de errores del Módulo 3.
-- Documentación del endpoint de prueba del logger con aclaración de que es herramienta de validación.
-- Link a la documentación en la respuesta del endpoint raíz (`/`).
+- Documentación completa e interactiva de la API con **Swagger UI** accesible en `/api/docs`.
+- Configuración de Swagger separada de la lógica de rutas (`src/config/swagger.js` y `src/docs/apiDocs.js`).
+- Endpoints organizados por _tags_: Users, Products, Orders, Riders, Deliveries, Documents, Mocks, Logger.
+- Schemas reutilizables de OpenAPI para todas las entidades y respuestas.
+- Respuestas de error documentadas y 100% consistentes con el manejo de errores del Módulo 3.
+- Documentación específica del endpoint de prueba del logger, aclarando su naturaleza de herramienta de validación.
 
 ### Cambiado
 
-- Actualización del README con sección de Swagger y instrucciones de uso.
-
-# Changelog
-
-Todos los cambios notables en el proyecto ShipNow Backend serán documentados en este archivo.
-
-El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
+- Actualización del README con sección dedicada a Swagger e instrucciones de uso.
+- Inclusión de un link a la documentación en la respuesta del endpoint raíz (`/`).
 
 ---
 
@@ -38,15 +69,16 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ### Agregado
 
-- Sistema de logging profesional utilizando `winston` y `winston-daily-rotate-file`.
-- Endpoint de prueba para verificar los niveles de log (`GET /api/logger/test`).
-- Persistencia de logs en archivos con rotación diaria (carpeta `/logs`).
-- Integración del logger en el middleware global de errores, servicios y módulo de mocks.
-- Configuración diferenciada para entornos de desarrollo y producción.
+- Sistema de logging profesional utilizando **Winston** y **winston-daily-rotate-file**.
+- Endpoint de prueba (`GET /api/logger/test`) para verificar el funcionamiento de todos los niveles de log.
+- Persistencia de logs en archivos con rotación diaria y compresión automática (carpeta `/logs`).
+- Integración del logger en el middleware global de errores, servicios críticos y módulo de mocks.
+- Configuración diferenciada de niveles de log para entornos de desarrollo (`debug` y superiores) y producción (`info` y superiores).
 
 ### Cambiado
 
-- Reemplazo de `console.log()` y `console.error()` sueltos por el logger centralizado.
+- Reemplazo total de `console.log()` y `console.error()` sueltos por llamadas al logger centralizado.
+- Carpeta `/logs` agregada a `.gitignore`.
 
 ---
 
@@ -54,15 +86,15 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ### Agregado
 
-- Capa centralizada de manejo de errores mediante un middleware global (`errorHandler`).
-- Clase base para errores personalizados (`AppError`).
-- Diccionario de errores del dominio (`domainErrors.js` y `dictionary.js`).
-- Validaciones de datos en el módulo de mocks (cantidades inválidas, datos insuficientes).
+- Capa centralizada de manejo de errores mediante un middleware global (`src/middlewares/errorHandler.js`).
+- Clase base para errores personalizados (`AppError`) que incluye código HTTP y código de error interno.
+- Diccionario de errores del dominio (`domainErrors.js` y `dictionary.js`) para mensajes consistentes.
+- Validaciones robustas en el módulo de mocks (cantidades inválidas, datos insuficientes para relaciones).
 
 ### Cambiado
 
-- Eliminación de bloques `try/catch` en los Controllers (ahora delegados al middleware).
-- Unificación del formato de respuesta JSON para éxitos (`{ success: true, data: ... }`) y errores.
+- Eliminación de bloques `try/catch` dispersos en los Controllers (la responsabilidad pasó al middleware global).
+- Unificación del formato de respuesta JSON: éxitos como `{ success: true, data: ... }` y errores como `{ success: false, error: { code, message, details } }`.
 
 ---
 
@@ -70,10 +102,12 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ### Agregado
 
-- Módulo de mocking para generar datos simulados utilizando `@faker-js/faker`.
+- Módulo de mocking para generar datos simulados utilizando **@faker-js/faker**.
 - Nuevos modelos de base de datos: `Rider`, `Order` y `Delivery`.
-- Endpoints bajo `/api/mocks` para obtener datos en memoria y para insertar registros de prueba (seed) en MongoDB.
-- Relaciones entre entidades (Pedido ↔ Usuario, Entrega ↔ Pedido ↔ Repartidor).
+- Endpoints bajo `/api/mocks` para:
+  - Obtener datos simulados en memoria (sin guardar en BD).
+  - Insertar registros de prueba (seed) en MongoDB de forma controlada.
+- Lógica de relaciones entre entidades: Pedido ↔ Usuario, Entrega ↔ Pedido ↔ Repartidor.
 
 ---
 
@@ -81,9 +115,13 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ### Agregado
 
-- Arquitectura profesional por capas: Controllers, Services, Repositories, Models y Config.
-- Configuración de entorno validada al arranque con `dotenv` (`env.config.js`).
-- Centralización de constantes del dominio (roles, estados, prioridades) usando `Object.freeze`.
-- Endpoints CRUD completos para Usuarios y Productos.
-- Archivo `.env.example` y configuración de `.gitignore`.
-```
+- Arquitectura profesional por capas: `Controllers`, `Services`, `Repositories`, `Models` y `Config`.
+- Configuración de entorno validada al arranque con `dotenv` (`src/config/env.config.js`). La app falla de forma descriptiva si faltan variables críticas.
+- Centralización de constantes del dominio (roles, estados de productos/pedidos, prioridades) usando `Object.freeze`.
+- Endpoints CRUD completos y funcionales para las entidades `User` y `Product`.
+- Archivo `.env.example` y configuración inicial de `.gitignore`.
+
+### Cambiado
+
+- Refactorización de una API monolítica inicial hacia un flujo de dependencias estricto: Controller → Service → Repository.
+- El Controller dejó de importar Mongoose directamente.

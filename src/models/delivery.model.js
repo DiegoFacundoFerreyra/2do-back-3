@@ -20,6 +20,7 @@ const deliverySchema = new mongoose.Schema(
     },
     estimatedTime: { type: Date },
     deliveredAt: { type: Date },
+    receipt: receiptSchema, //Comprobante de entrega
   },
   { timestamps: true },
 );

@@ -16,6 +16,7 @@ const userSchema = new mongoose.Schema(
     },
     address: { type: String },
     phone: { type: String },
+    documents: [documentSchema], //Array de documentos
   },
   { timestamps: true }, // Esto agrega automáticamente createdAt y updatedAt.
 );

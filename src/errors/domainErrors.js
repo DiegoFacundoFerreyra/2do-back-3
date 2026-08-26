@@ -103,3 +103,49 @@ export class InsufficientDataForMockError extends AppError {
     );
   }
 }
+
+export class FileRequiredError extends AppError {
+  constructor() {
+    super(
+      "Se requiere un archivo para completar esta operación",
+      400,
+      "FILE_REQUIRED",
+    );
+  }
+}
+
+export class InvalidFileTypeError extends AppError {
+  constructor(fileType) {
+    super(
+      `Tipo de archivo no permitido: ${fileType}. Solo se aceptan: JPG, PNG, PDF, DOC, DOCX`,
+      400,
+      "INVALID_FILE_TYPE",
+    );
+  }
+}
+
+export class FileTooLargeError extends AppError {
+  constructor() {
+    super(
+      "El archivo supera el tamaño máximo permitido (5MB)",
+      400,
+      "FILE_TOO_LARGE",
+    );
+  }
+}
+
+export class InvalidDocumentTypeError extends AppError {
+  constructor(docType) {
+    super(
+      `Tipo de documento inválido: ${docType}. Tipos permitidos: ID_CARD, PASSPORT, LICENSE, PROOF_OF_ADDRESS, RECEIPT, OTHER`,
+      400,
+      "INVALID_DOCUMENT_TYPE",
+    );
+  }
+}
+
+export class FileUploadError extends AppError {
+  constructor(detail) {
+    super(`Error al subir el archivo: ${detail}`, 500, "FILE_UPLOAD_ERROR");
+  }
+}

@@ -1,10 +1,7 @@
-//¿Qué es? Aquí definimos TODA la documentación: schemas reutilizables, respuestas de error comunes, y cada endpoint con sus detalles.
-//Analogía: Es el "cuerpo" del manual de instrucciones. Contiene todas las páginas con los detalles de cada función.
-//️ Este archivo es LARGO porque documenta toda la API. Te lo paso completo y explicado por secciones.
-
 // ==============================================================================
 // ARCHIVO: src/docs/apiDocs.js
 // ROL: Contiene todas las definiciones de la API: schemas, respuestas y endpoints.
+// Incluye: Users, Products, Orders, Riders, Deliveries, Documents, Mocks, Logger
 // ==============================================================================
 
 // ============================================================================
@@ -13,7 +10,7 @@
 // ============================================================================
 
 const schemas = {
-  //USUARIO
+  // --- USUARIO ---
   User: {
     type: "object",
     properties: {
@@ -28,12 +25,47 @@ const schemas = {
       },
       address: { type: "string", example: "Av. Siempre Viva 123" },
       phone: { type: "string", example: "+5491112345678" },
+      documents: {
+        type: "array",
+        items: { $ref: "#/components/schemas/Document" },
+      },
       createdAt: { type: "string", format: "date-time" },
       updatedAt: { type: "string", format: "date-time" },
     },
   },
 
-  //PRODUCTO
+  // --- DOCUMENTO (metadatos) ---
+  Document: {
+    type: "object",
+    properties: {
+      originalName: { type: "string", example: "dni.pdf" },
+      storedName: {
+        type: "string",
+        example: "document-1625097600000-123456789.pdf",
+      },
+      path: {
+        type: "string",
+        example: "uploads/users/document-1625097600000-123456789.pdf",
+      },
+      mimetype: { type: "string", example: "application/pdf" },
+      size: { type: "number", example: 245000 },
+      documentType: {
+        type: "string",
+        enum: [
+          "ID_CARD",
+          "PASSPORT",
+          "LICENSE",
+          "PROOF_OF_ADDRESS",
+          "RECEIPT",
+          "OTHER",
+        ],
+        example: "ID_CARD",
+      },
+      uploadedAt: { type: "string", format: "date-time" },
+    },
+  },
+
+  // --- PRODUCTO ---
   Product: {
     type: "object",
     properties: {
@@ -53,7 +85,7 @@ const schemas = {
     },
   },
 
-  // ITEM DE PEDIDO (producto dentro de un pedido)
+  // --- ITEM DE PEDIDO (producto dentro de un pedido) ---
   OrderItem: {
     type: "object",
     properties: {
@@ -63,7 +95,7 @@ const schemas = {
     },
   },
 
-  //PEDIDO
+  // --- PEDIDO ---
   Order: {
     type: "object",
     properties: {
@@ -90,7 +122,7 @@ const schemas = {
     },
   },
 
-  //REPARTIDOR
+  // --- REPARTIDOR ---
   Rider: {
     type: "object",
     properties: {
@@ -107,7 +139,26 @@ const schemas = {
     },
   },
 
-  //ENTREGA
+  // --- COMPROBANTE DE ENTREGA (metadatos) ---
+  Receipt: {
+    type: "object",
+    properties: {
+      originalName: { type: "string", example: "foto-entrega.jpg" },
+      storedName: {
+        type: "string",
+        example: "receipt-1625097600000-987654321.jpg",
+      },
+      path: {
+        type: "string",
+        example: "uploads/deliveries/receipt-1625097600000-987654321.jpg",
+      },
+      mimetype: { type: "string", example: "image/jpeg" },
+      size: { type: "number", example: 512000 },
+      uploadedAt: { type: "string", format: "date-time" },
+    },
+  },
+
+  // --- ENTREGA ---
   Delivery: {
     type: "object",
     properties: {
@@ -121,12 +172,13 @@ const schemas = {
       },
       estimatedTime: { type: "string", format: "date-time" },
       deliveredAt: { type: "string", format: "date-time" },
+      receipt: { $ref: "#/components/schemas/Receipt" },
       createdAt: { type: "string", format: "date-time" },
       updatedAt: { type: "string", format: "date-time" },
     },
   },
 
-  //RESPUESTA EXITOSA GENÉRICA
+  // --- RESPUESTA EXITOSA GENÉRICA ---
   SuccessResponse: {
     type: "object",
     properties: {
@@ -135,7 +187,7 @@ const schemas = {
     },
   },
 
-  //RESPUESTA DE ERROR GENÉRICA
+  // --- RESPUESTA DE ERROR GENÉRICA ---
   ErrorResponse: {
     type: "object",
     properties: {
@@ -155,7 +207,9 @@ const schemas = {
   },
 };
 
+// ============================================================================
 // SECCIÓN 2: RESPUESTAS DE ERROR REUTILIZABLES
+// ============================================================================
 
 const responses = {
   NotFound: {
@@ -225,11 +279,13 @@ const responses = {
   },
 };
 
+// ============================================================================
 // SECCIÓN 3: ENDPOINTS (PATHS)
 // Aquí documentamos cada ruta de la API.
+// ============================================================================
 
 const paths = {
-  //USERS
+  // ==================== USERS ====================
   "/api/users": {
     get: {
       tags: ["Users"],
@@ -652,7 +708,7 @@ const paths = {
     },
   },
 
-  //ORDERS
+  // ==================== ORDERS ====================
   "/api/orders": {
     get: {
       tags: ["Orders"],
@@ -914,7 +970,7 @@ const paths = {
     },
   },
 
-  //RIDERS
+  // ==================== RIDERS ====================
   "/api/riders": {
     get: {
       tags: ["Riders"],
@@ -1130,7 +1186,7 @@ const paths = {
     },
   },
 
-  //DELIVERIES
+  // ==================== DELIVERIES ====================
   "/api/deliveries": {
     get: {
       tags: ["Deliveries"],
@@ -1388,7 +1444,208 @@ const paths = {
     },
   },
 
-  //MOCKS
+  // ==================== DOCUMENTS ====================
+  "/api/documents/users/{id}": {
+    post: {
+      tags: ["Documents"],
+      summary: "Subir documento de usuario",
+      description:
+        "Sube un documento (PDF, imagen) y lo asocia a un usuario. El archivo se guarda en el servidor y solo se registran sus metadatos en la base de datos.",
+      parameters: [
+        {
+          name: "id",
+          in: "path",
+          required: true,
+          description: "ID del usuario",
+          schema: { type: "string" },
+        },
+      ],
+      requestBody: {
+        required: true,
+        content: {
+          "multipart/form-data": {
+            schema: {
+              type: "object",
+              required: ["document", "documentType"],
+              properties: {
+                document: {
+                  type: "string",
+                  format: "binary",
+                  description:
+                    "Archivo del documento (PDF, JPG, PNG, DOC, DOCX). Máximo 5MB.",
+                },
+                documentType: {
+                  type: "string",
+                  enum: [
+                    "ID_CARD",
+                    "PASSPORT",
+                    "LICENSE",
+                    "PROOF_OF_ADDRESS",
+                    "RECEIPT",
+                    "OTHER",
+                  ],
+                  description: "Tipo de documento a subir",
+                  example: "ID_CARD",
+                },
+              },
+            },
+          },
+        },
+      },
+      responses: {
+        200: {
+          description: "Documento subido exitosamente",
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                properties: {
+                  success: { type: "boolean", example: true },
+                  message: {
+                    type: "string",
+                    example: "Documento subido exitosamente",
+                  },
+                  data: { $ref: "#/components/schemas/User" },
+                },
+              },
+            },
+          },
+        },
+        400: {
+          description: "Archivo requerido, tipo inválido o tamaño excedido",
+          content: {
+            "application/json": {
+              schema: { $ref: "#/components/schemas/ErrorResponse" },
+              example: {
+                success: false,
+                error: {
+                  code: "FILE_REQUIRED",
+                  message:
+                    "Se requiere un archivo para completar esta operación",
+                  details: "No file provided",
+                },
+              },
+            },
+          },
+        },
+        404: { $ref: "#/components/responses/NotFound" },
+        500: { $ref: "#/components/responses/InternalError" },
+      },
+    },
+    get: {
+      tags: ["Documents"],
+      summary: "Obtener documentos de un usuario",
+      description: "Devuelve la lista de documentos asociados a un usuario.",
+      parameters: [
+        {
+          name: "id",
+          in: "path",
+          required: true,
+          description: "ID del usuario",
+          schema: { type: "string" },
+        },
+      ],
+      responses: {
+        200: {
+          description: "Lista de documentos del usuario",
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                properties: {
+                  success: { type: "boolean", example: true },
+                  data: {
+                    type: "array",
+                    items: { $ref: "#/components/schemas/Document" },
+                  },
+                },
+              },
+            },
+          },
+        },
+        404: { $ref: "#/components/responses/NotFound" },
+        500: { $ref: "#/components/responses/InternalError" },
+      },
+    },
+  },
+
+  "/api/documents/deliveries/{id}": {
+    post: {
+      tags: ["Documents"],
+      summary: "Subir comprobante de entrega",
+      description:
+        "Sube un comprobante (foto, PDF) y lo asocia a una entrega. El archivo se guarda en el servidor y solo se registran sus metadatos en la base de datos.",
+      parameters: [
+        {
+          name: "id",
+          in: "path",
+          required: true,
+          description: "ID de la entrega",
+          schema: { type: "string" },
+        },
+      ],
+      requestBody: {
+        required: true,
+        content: {
+          "multipart/form-data": {
+            schema: {
+              type: "object",
+              required: ["receipt"],
+              properties: {
+                receipt: {
+                  type: "string",
+                  format: "binary",
+                  description:
+                    "Archivo del comprobante (PDF, JPG, PNG). Máximo 5MB.",
+                },
+              },
+            },
+          },
+        },
+      },
+      responses: {
+        200: {
+          description: "Comprobante subido exitosamente",
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                properties: {
+                  success: { type: "boolean", example: true },
+                  message: {
+                    type: "string",
+                    example: "Comprobante subido exitosamente",
+                  },
+                  data: { $ref: "#/components/schemas/Delivery" },
+                },
+              },
+            },
+          },
+        },
+        400: {
+          description: "Archivo requerido o tipo inválido",
+          content: {
+            "application/json": {
+              schema: { $ref: "#/components/schemas/ErrorResponse" },
+              example: {
+                success: false,
+                error: {
+                  code: "FILE_REQUIRED",
+                  message:
+                    "Se requiere un archivo para completar esta operación",
+                  details: "No file provided",
+                },
+              },
+            },
+          },
+        },
+        404: { $ref: "#/components/responses/NotFound" },
+        500: { $ref: "#/components/responses/InternalError" },
+      },
+    },
+  },
+
+  // ==================== MOCKS ====================
   "/api/mocks/users": {
     get: {
       tags: ["Mocks"],
@@ -1860,13 +2117,13 @@ const paths = {
     },
   },
 
-  //LOGGER
+  // ==================== LOGGER ====================
   "/api/logger/test": {
     get: {
       tags: ["Logger"],
       summary: "Endpoint de prueba del logger",
       description: `
-        ⚠️ **Herramienta de validación, NO es funcionalidad de negocio.**
+         **Herramienta de validación, NO es funcionalidad de negocio.**
         
         Genera un log de cada nivel (debug, http, info, warning, error, fatal) 
         para verificar que el sistema de logging funciona correctamente.
@@ -1913,7 +2170,6 @@ const paths = {
   },
 };
 
-// EXPORTAR TODO
 export const apiDocs = {
   schemas,
   responses,

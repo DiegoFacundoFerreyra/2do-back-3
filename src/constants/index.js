@@ -35,3 +35,13 @@ export const DELIVERY_STATUS = Object.freeze({
   DELIVERED: "DELIVERED",
   FAILED: "FAILED",
 });
+
+//Tipos de documentos permitidos
+export const DOCUMENT_TYPES = Object.freeze({
+  ID_CARD: "ID_CARD", // Documento de identidad
+  PASSPORT: "PASSPORT", // Pasaporte
+  LICENSE: "LICENSE", // Licencia de conducir
+  PROOF_OF_ADDRESS: "PROOF_OF_ADDRESS", // Comprobante de domicilio
+  RECEIPT: "RECEIPT", // Comprobante de pago/entrega
+  OTHER: "OTHER", // Otro
+});

@@ -15,6 +15,7 @@ import mockRoutes from "./routes/mock.routes.js";
 import loggerRoutes from "./routes/logger.routes.js";
 import swaggerSpec from "./config/swagger.js";
 import swaggerUi from "swagger-ui-express";
+import documentRoutes from "./routes/document.routes.js";
 //Traemos al "Gerente de Quejas" (el middleware de errores).
 import { errorHandler } from "./middlewares/errorHandler.js";
 
@@ -32,6 +33,7 @@ app.use("/api/riders", riderRoutes);
 app.use("/api/deliveries", deliveryRoutes);
 app.use("/api/mocks", mockRoutes);
 app.use("/api/logger", loggerRoutes);
+app.use("/api/documents", documentRoutes);
 
 // Una ruta simple. Si alguien entra a la raíz "http://localhost:3000/", le saludamos.
 app.get("/", (req, res) => {

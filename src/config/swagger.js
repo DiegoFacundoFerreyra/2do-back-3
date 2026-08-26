@@ -44,6 +44,7 @@ const swaggerOptions = {
       { name: "Riders", description: "Gestión de repartidores" },
       { name: "Deliveries", description: "Gestión de entregas" },
       { name: "Mocks", description: "Generación de datos de prueba (testing)" },
+      { name: "Documents", description: "Carga y gestión de documentos" },
       {
         name: "Logger",
         description: "Herramienta de validación del sistema de logs",
