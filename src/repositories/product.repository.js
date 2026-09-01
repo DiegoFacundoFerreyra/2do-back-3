@@ -2,15 +2,17 @@ import Product from "../models/product.model.js";
 import { PRODUCT_STATUS } from "../constants/index.js";
 
 class ProductRepository {
-  async findAll(filters = {}) {
-    return Product.find(filters);
+  async findAll(page = 1, limit = 10) {
+    const skip = (page - 1) * limit;
+    return Product.find().skip(skip).limit(limit).sort({ createdAt: -1 });
   }
 
-  async findAvailable() {
-    return Product.find({
-      status: PRODUCT_STATUS.AVAILABLE,
-      stock: { $gt: 0 },
-    });
+  async findAvailable(page = 1, limit = 10) {
+    const skip = (page - 1) * limit;
+    return Product.find({ status: PRODUCT_STATUS.AVAILABLE })
+      .skip(skip)
+      .limit(limit)
+      .sort({ createdAt: -1 });
   }
 
   async findById(id) {

@@ -8,13 +8,12 @@ import {
 } from "../errors/domainErrors.js";
 
 class DeliveryService {
-  async getAllDeliveries() {
-    return deliveryRepository.findAll();
+  async getAllDeliveries(page = 1, limit = 10) {
+    return deliveryRepository.findAll(page, limit);
   }
 
   async getDeliveryById(id) {
     const delivery = await deliveryRepository.findById(id);
-    // 👇 CAMBIO
     if (!delivery) throw new DeliveryNotFoundError(id);
     return delivery;
   }

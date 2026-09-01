@@ -2,12 +2,12 @@ import riderRepository from "../repositories/rider.repository.js";
 import { RiderNotFoundError } from "../errors/domainErrors.js";
 
 class RiderService {
-  async getAllRiders() {
-    return riderRepository.findAll();
+  async getAllRiders(page = 1, limit = 10) {
+    return riderRepository.findAll(page, limit);
   }
 
-  async getAvailableRiders() {
-    return riderRepository.findAvailable();
+  async getAvailableRiders(page = 1, limit = 10) {
+    return riderRepository.findAvailable(page, limit);
   }
 
   async getRiderById(id) {

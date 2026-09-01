@@ -1,22 +1,18 @@
 import productRepository from "../repositories/product.repository.js";
 import { PRODUCT_STATUS } from "../constants/index.js";
-import {
-  ProductNotFoundError,
-  InsufficientStockError,
-} from "../errors/domainErrors.js";
+import { ProductNotFoundError } from "../errors/domainErrors.js";
 
 class ProductService {
-  async getAllProducts() {
-    return productRepository.findAll();
+  async getAllProducts(page = 1, limit = 10) {
+    return productRepository.findAll(page, limit);
   }
 
-  async getAvailableProducts() {
-    return productRepository.findAvailable();
+  async getAvailableProducts(page = 1, limit = 10) {
+    return productRepository.findAvailable(page, limit);
   }
 
   async getProductById(id) {
     const product = await productRepository.findById(id);
-    // 👇 CAMBIO
     if (!product) throw new ProductNotFoundError(id);
     return product;
   }

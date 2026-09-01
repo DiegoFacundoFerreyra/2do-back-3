@@ -1,12 +1,17 @@
 import Rider from "../models/rider.model.js";
 
 class RiderRepository {
-  async findAll(filters = {}) {
-    return Rider.find(filters);
+  async findAll(page = 1, limit = 10) {
+    const skip = (page - 1) * limit;
+    return Rider.find().skip(skip).limit(limit).sort({ createdAt: -1 });
   }
 
-  async findAvailable() {
-    return Rider.find({ available: true });
+  async findAvailable(page = 1, limit = 10) {
+    const skip = (page - 1) * limit;
+    return Rider.find({ available: true })
+      .skip(skip)
+      .limit(limit)
+      .sort({ createdAt: -1 });
   }
 
   async findById(id) {

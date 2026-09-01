@@ -1,0 +1,45 @@
+# ROL: Archivos y carpetas que NO deben copiarse en la imagen Docker.
+
+# Similar a .gitignore, pero para Docker. Sirve para evitar que archivos innecesarios (node_modules, .env, logs, etc.) se incluyan en la imagen, haciéndola más liviana y segura.
+
+# Dependencias (se instalan dentro del contenedor)
+
+node_modules/
+
+# Variables de entorno (contienen datos sensibles)
+
+.env
+.env.test
+.env.production
+
+# Archivos de Git
+
+.git
+.gitignore
+
+# Logs y uploads (se generan en runtime)
+
+logs/
+uploads/
+
+# Archivos de testing
+
+coverage/
+tests/
+
+# Archivos temporales y del sistema
+
+_.tmp
+_.temp
+.DS_Store
+Thumbs.db
+
+# Documentación (no necesaria en producción)
+
+README.md
+CHANGELOG.md
+
+# Archivos de IDE
+
+.vscode/
+.idea/

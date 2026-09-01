@@ -2,7 +2,7 @@
 
 import { expect } from "chai";
 import request from "supertest";
-import app from "../src/app.js";
+import app from "../app.js";
 import { connect, clearDatabase, closeDatabase } from "./setup.js";
 import fs from "fs";
 import path from "path";

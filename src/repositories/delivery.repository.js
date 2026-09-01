@@ -1,8 +1,14 @@
 import Delivery from "../models/delivery.model.js";
 
 class DeliveryRepository {
-  async findAll(filters = {}) {
-    return Delivery.find(filters).populate("order").populate("rider");
+  async findAll(page = 1, limit = 10) {
+    const skip = (page - 1) * limit;
+    return Delivery.find()
+      .skip(skip)
+      .limit(limit)
+      .populate("order")
+      .populate("rider")
+      .sort({ createdAt: -1 });
   }
 
   async findById(id) {
@@ -10,7 +16,9 @@ class DeliveryRepository {
   }
 
   async findByOrder(orderId) {
-    return Delivery.findOne({ order: orderId }).populate("rider");
+    return Delivery.findOne({ order: orderId })
+      .populate("order")
+      .populate("rider");
   }
 
   async create(data) {
@@ -19,7 +27,9 @@ class DeliveryRepository {
   }
 
   async update(id, data) {
-    return Delivery.findByIdAndUpdate(id, data, { new: true });
+    return Delivery.findByIdAndUpdate(id, data, { new: true })
+      .populate("order")
+      .populate("rider");
   }
 
   async delete(id) {

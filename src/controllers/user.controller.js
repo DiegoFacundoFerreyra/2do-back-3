@@ -1,6 +1,9 @@
 import userService from "../services/user.service.js";
+
 export const getAllUsers = async (req, res, next) => {
-  const users = await userService.getAllUsers();
+  const page = parseInt(req.query.page) || 1;
+  const limit = parseInt(req.query.limit) || 10;
+  const users = await userService.getAllUsers(page, limit);
   res.status(200).json({ success: true, data: users });
 };
 

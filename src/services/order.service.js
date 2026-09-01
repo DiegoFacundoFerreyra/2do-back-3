@@ -9,20 +9,21 @@ import {
 import logger from "../config/logger.js";
 
 class OrderService {
-  async getAllOrders() {
-    return orderRepository.findAll();
+  async getAllOrders(page = 1, limit = 10) {
+    return orderRepository.findAll(page, limit);
   }
 
   async getOrderById(id) {
     const order = await orderRepository.findById(id);
-    if (!order) throw new OrderNotFoundError(id);
-    //Registrar pedido no encontrado
-    logger.warning(`Pedido no encontrado con ID: ${id}`);
+    if (!order) {
+      logger.warning(`Pedido no encontrado con ID: ${id}`);
+      throw new OrderNotFoundError(id);
+    }
     return order;
   }
 
-  async getOrdersByUser(userId) {
-    return orderRepository.findByUser(userId);
+  async getOrdersByUser(userId, page = 1, limit = 10) {
+    return orderRepository.findByUser(userId, page, limit);
   }
 
   async createOrder(userId, products, deliveryAddress) {
@@ -31,9 +32,15 @@ class OrderService {
 
     for (const item of products) {
       const product = await productRepository.findById(item.productId);
-      if (!product) throw new ProductNotFoundError(item.productId);
+      if (!product) {
+        logger.warning(`Producto no encontrado para pedido: ${item.productId}`);
+        throw new ProductNotFoundError(item.productId);
+      }
 
       if (product.stock < item.quantity) {
+        logger.warning(
+          `Stock insuficiente para producto ${product.name}: solicitado ${item.quantity}, disponible ${product.stock}`,
+        );
         throw new InsufficientStockError(
           product.name,
           item.quantity,
@@ -61,7 +68,6 @@ class OrderService {
     };
 
     const order = await orderRepository.create(orderData);
-    //Registrar pedido creado exitosamente
     logger.info(`Pedido creado exitosamente con ID: ${order._id}`);
     return order;
   }

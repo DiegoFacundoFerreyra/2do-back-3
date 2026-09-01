@@ -608,3 +608,21 @@ Este proyecto se encuentra destinado a fines educativos y/o de desarrollo.
 La licencia puede modificarse según las necesidades del proyecto.
 
 ---
+
+## 🐳 Docker y Producción (Módulo 8)
+
+### Descripción
+
+El proyecto está preparado para ejecutarse en contenedores Docker, facilitando el despliegue en cualquier servidor (AWS, DigitalOcean, etc.) de forma consistente.
+
+### Variables de Entorno
+
+El proyecto requiere las siguientes variables en `.env`:
+
+```env
+PORT=3000                              # Puerto del servidor
+MONGODB_URI=mongodb://127.0.0.1:27017/shipnow  # URI de conexión a MongoDB
+NODE_ENV=development                   # Entorno (development/production/test)
+JWT_SECRET=your-secret-key             # Secreto para JWT (cambiar en producción)
+LOG_LEVEL=info                         # Nivel de logs (debug, http, info, warning, error, fatal)
+```
