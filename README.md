@@ -1,46 +1,65 @@
-Claro. Te lo dejo **todo en un único bloque**, listo para copiar y pegar directamente en un archivo `README.md`. Completé las secciones que faltaban manteniendo un formato profesional y coherente para un backend de Node.js/Express/MongoDB.
+# 🚚 ShipNow Backend - API Profesional
 
-# 🚚 ShipNow Backend
-
-API profesional para la gestión logística de **ShipNow**, diseñada con una arquitectura escalable por capas, manejo centralizado de errores, sistema de logging avanzado, documentación interactiva, testing automatizado y capacidad de carga de archivos.
-
----
+API RESTful profesional para la gestión logística de ShipNow, diseñada con arquitectura escalable por capas, testing automatizado, documentación interactiva, sistema de logging avanzado, carga de archivos y contenerización con Docker.
 
 ## 📋 Tabla de Contenidos
 
-1. [Requisitos](#-requisitos)
-2. [Instalación y Configuración](#-instalación-y-configuración)
-3. [Ejecución](#-ejecución)
-4. [Arquitectura del Proyecto](#-arquitectura-del-proyecto)
-5. [Carga de Archivos y Documentos](#-carga-de-archivos-y-documentos)
-6. [Testing Automatizado](#-testing-automatizado)
-7. [Sistema de Logging](#-sistema-de-logging)
-8. [Documentación de la API (Swagger)](#-documentación-de-la-api-swagger)
-9. [Manejo Profesional de Errores](#-manejo-profesional-de-errores)
-10. [Estructura de Carpetas](#-estructura-de-carpetas)
+1. [Tecnologías](#-tecnologías)
+2. [Arquitectura](#-arquitectura)
+3. [Requisitos](#-requisitos)
+4. [Instalación y Configuración](#-instalación-y-configuración)
+5. [Ejecución](#-ejecución)
+6. [Endpoints Principales](#-endpoints-principales)
+7. [Documentación (Swagger)](#-documentación-swagger)
+8. [Testing](#-testing)
+9. [Docker](#-docker)
+10. [Variables de Entorno](#-variables-de-entorno)
+11. [Estructura de Carpetas](#-estructura-de-carpetas)
+
+---
+
+## 🛠️ Tecnologías
+
+- **Node.js 18** - Runtime de JavaScript
+- **Express 4** - Framework web
+- **MongoDB 6** - Base de datos NoSQL
+- **Mongoose 8** - ODM para MongoDB
+- **Winston** - Logging profesional
+- **Multer** - Carga de archivos multipart/form-data
+- **Swagger UI** - Documentación interactiva
+- **Mocha + Chai + Supertest** - Testing automatizado
+- **Docker** - Contenedorización
+- **JWT** - Autenticación (preparado)
+
+---
+
+## ️ Arquitectura
+
+El proyecto sigue una **arquitectura por capas** estricta:
+Cliente → Controller → Service → Repository → MongoDB
+↓
+Middleware de Errores
+↓
+Logger (Winston)
+
+- **Controllers**: Reciben peticiones HTTP, validan datos básicos, delegan al Service.
+- **Services**: Contienen la lógica de negocio, validaciones complejas, orquestan Repositories.
+- **Repositories**: Único lugar que conoce MongoDB. Encapsulan consultas (find, create, update).
+- **Models**: Definen esquemas de Mongoose y validaciones a nivel de base de datos.
+- **Middlewares**: Interceptores globales (errores, autenticación, logging).
 
 ---
 
 ## ⚙️ Requisitos
 
-Antes de comenzar, es necesario tener instaladas las siguientes herramientas:
-
 - **Node.js** >= 18.x
-- **MongoDB** corriendo localmente en el puerto `27017` o una URI de MongoDB Atlas.
-- **Git** para clonar el repositorio.
-- **npm** incluido con Node.js.
-
-Para comprobar las versiones instaladas:
-
-```bash
-node -v
-npm -v
-git --version
-```
+- **MongoDB** corriendo localmente (puerto 27017) o URI de MongoDB Atlas
+- **Docker** (opcional, para ejecución contenerizada)
+- **Git** para clonar el repositorio
 
 ---
 
-## 🛠️ Instalación y Configuración
+## Instalación y Configuración
 
 ### 1. Clonar el repositorio
 
@@ -373,57 +392,31 @@ Este sistema permite mantener respuestas uniformes y facilita el debugging y man
 
 ---
 
-## 📂 Estructura de Carpetas
-
-La estructura del proyecto está organizada de la siguiente manera:
-
-```text
 shipnow-backend/
-│
-├── node_modules/
-│
 ├── src/
-│   │
-│   ├── config/
-│   │
-│   ├── constants/
-│   │
-│   ├── controllers/
-│   │
-│   ├── docs/
-│   │
-│   ├── errors/
-│   │
-│   ├── middlewares/
-│   │
-│   ├── mocks/
-│   │
-│   ├── models/
-│   │
-│   ├── repositories/
-│   │
-│   ├── routes/
-│   │
-│   ├── services/
-│   │
-│   ├── test/
-│   │
-│   ├── .env.test
-│   ├── app.js
-│   ├── changelog.md
-│   └── server.js
-│
-├── uploads/
-│
-├── .env
-├── .env.example
-├── .gitignore
-├── package.json
-├── package-lock.json
-├── README.md
-│
-└── ...
-```
+│ ├── config/ # Configuraciones (env, db, logger, multer, swagger)
+│ ├── constants/ # Valores inmutables (roles, estados, tipos)
+│ ├── controllers/ # Capa de presentación HTTP
+│ ├── docs/ # Definición de Swagger (schemas, paths)
+│ ├── errors/ # Errores personalizados y diccionario
+│ ├── middlewares/ # Middlewares globales (errorHandler)
+│ ├── models/ # Esquemas de Mongoose
+│ ├── repositories/ # Capa de acceso a datos
+│ ├── routes/ # Definición de rutas Express
+│ ├── services/ # Lógica de negocio
+│ ├── mocks/ # Generadores de datos con Faker
+│ ├── app.js # Configuración de Express
+│ └── server.js # Punto de entrada (levanta servidor)
+── tests/ # Suite de tests funcionales
+├── uploads/ # Archivos subidos (vacío en el repo)
+├── logs/ # Logs rotados (vacío en el repo)
+├── Dockerfile # Imagen Docker multi-stage
+├── docker-compose.yml # Orquestación API + MongoDB
+├── .env.example # Plantilla de variables
+├── .gitignore # Archivos ignorados por Git
+├── CHANGELOG.md # Historial de cambios
+├── package.json # Dependencias y scripts
+└── README.md # Este archivo
 
 ### 📁 Descripción de las principales carpetas
 

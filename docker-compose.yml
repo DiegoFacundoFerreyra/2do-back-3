@@ -1,0 +1,48 @@
+# ROL: Orquestar API + MongoDB con un solo comando.
+# Archivo que levanta API + MongoDB juntos con un solo comando. La API espera automáticamente a que MongoDB esté lista antes de arrancar.
+
+version: "3.8"
+
+services:
+  # Servicio de MongoDB
+  mongo:
+    image: mongo:6
+    container_name: shipnow-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Servicio de la API ShipNow
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: shipnow-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      # Sobrescribimos MONGODB_URI para que apunte al contenedor de MongoDB
+      - MONGODB_URI=mongodb://mongo:27017/shipnow
+    depends_on:
+      mongo:
+        condition: service_healthy
+    volumes:
+      # Montamos uploads y logs como volúmenes para persistencia
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+
+# Volúmenes persistentes
+volumes:
+  mongo-data:
+    driver: local

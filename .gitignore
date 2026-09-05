@@ -1,20 +1,48 @@
-# Dependencias
+# ==============================================================================
+# ARCHIVO: .gitignore
+# ROL: Archivos y carpetas que NO deben subirse al repositorio.
+# ==============================================================================
+
+# Dependencias de Node.js
 node_modules/
 
-# Variables de entorno
+# Variables de entorno (contienen datos sensibles)
 .env
+.env.test
+.env.production
+.env.local
 
-# Archivos del sistema
-.DS_Store
-Thumbs.db
-
-# Logs de la aplicación
+# Logs generados en runtime
 logs/
 *.log
+npm-debug.log*
 
-# Archivos temporales
+# Archivos subidos por usuarios (carpeta debe existir pero vacía)
+uploads/
+!uploads/.gitkeep
+
+# Cobertura de tests
+coverage/
+.nyc_output/
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
 *.tmp
 *.temp
+*.swp
+*.swo
+*~
 
-# Archivos subidos
-uploads/
+# IDE y editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Build outputs
+dist/
+build/
+
+# Docker (opcional, si no querés subir configs)
+# .dockerignore

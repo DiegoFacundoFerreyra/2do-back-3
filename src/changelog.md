@@ -6,6 +6,42 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ---
 
+```markdown
+## [Módulo 8 + Entrega Final] - 2026-08-30
+
+### Agregado
+
+- **Dockerfile multi-stage**: Imagen optimizada de ~150MB (antes ~500MB).
+- **docker-compose.yml**: Orquestación de API + MongoDB con healthcheck.
+- **Health Check**: Endpoint `/api/health` disponible en todos los entornos.
+- **Paginación**: Todos los endpoints de listados soportan `page` y `limit`.
+- **Validación de variables**: La app no arranca si falta `MONGODB_URI`.
+- **Restricción de endpoints**: Swagger, mocks y logger solo en desarrollo.
+- **Variables adicionales**: `JWT_SECRET` y `LOG_LEVEL` en `.env.example`.
+- **Documentación completa**: README con Docker Compose, tecnologías y arquitectura.
+
+### Cambiado
+
+- Repositories: Agregados parámetros `page` y `limit` con `skip()`.
+- Services: Aceptan parámetros de paginación.
+- Controllers: Leen `page` y `limit` de query params.
+- `app.js`: Condiciona endpoints internos según `NODE_ENV`.
+- `env.config.js`: Valida variables críticas al inicio.
+
+### Performance
+
+- Endpoints de listados: Máximo 10 resultados por página (configurable).
+- Consultas MongoDB: Optimizadas con `skip()` y `limit()`.
+- Imagen Docker: Multi-stage reduce tamaño en 70%.
+- Reducción de payload en respuestas grandes.
+
+### Seguridad
+
+- Variables sensibles fuera del código.
+- `.env` ignorado en Git.
+- Endpoints internos restringidos en producción.
+- Límites en carga de archivos (5MB).
+
 ## [Módulo 7] - 2026-08-25
 
 ### Agregado
@@ -125,3 +161,4 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 - Refactorización de una API monolítica inicial hacia un flujo de dependencias estricto: Controller → Service → Repository.
 - El Controller dejó de importar Mongoose directamente.
+```
